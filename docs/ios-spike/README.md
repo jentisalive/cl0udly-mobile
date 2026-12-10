@@ -47,6 +47,11 @@ node tools/ios-spike/run.mjs
 публичных исходников либо выбрать другой проверяемый iOS runtime.
 Подстановка macOS/Linux arm64-бинарника не является альтернативой.
 
+Резервный кандидат: [nodejs-mobile](https://github.com/nodejs-mobile/nodejs-mobile).
+В latest release `v18.20.4` имеется настоящий iOS-пакет. Совместимость
+его Node.js 18 с OpenCode V2 SDK, нативными зависимостями и RootHide
+пока не проверена; наличие пакета не считается доказательством запуска OpenCode.
+
 ## Границы проверки
 
 Workflow `iOS runtime source experiment` выполняет те же тесты и preflight
@@ -54,6 +59,18 @@ Workflow `iOS runtime source experiment` выполняет те же тесты
 Он **не компилирует** Bun или приложение и намеренно завершается с ошибкой
 при недоступных предпосылках. Зелёные unit-тесты проверяют только логику
 этого ограничителя.
+
+Локальные тесты ограничителя: 4 прошли. Полный исходный Android suite
+запускался командой
+`java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain :app:testDebugUnitTest --no-daemon`.
+Первый запуск остановлен по timeout, повторный завершился
+`BUILD FAILED in 53s`, `SDK location not found`: Android SDK в среде не
+настроен. Это не зелёный test suite и не ошибка новой iOS-утилиты.
+
+macOS run:
+[48635874845](https://github.com/jentisalive/cl0udly-mobile/actions/runs/48635874845),
+commit `e01c003`. При подготовке этой записи статус был `queued`;
+результат в этой записи ещё не подтверждён.
 
 Не проверены: сборка JavaScriptCore/Bun для iPhone, запуск OpenCode,
 HTTP health, SSE, сессии, модели, файлы, shell/git в RootHide,
