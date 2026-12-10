@@ -1,0 +1,18 @@
+{
+  "bun": {
+    "repository": "dannote/bun",
+    "commit": "a3f7a71a950b81109c39a755dca3a018ea121e1c",
+    "requiredDeviceToolchain": "cmake/toolchains/ios-device.cmake"
+  },
+  "referenceApp": {
+    "repository": "dannote/pi-ios",
+    "commit": "8433a703427949c18a2b1ceea06a1a4f8bc65f69"
+  },
+  "webkitRepository": "ArtSabintsev/WebKit",
+  "opencode": {
+    "repository": "anomalyco/opencode",
+    "commit": "eaf9fba1d2a77e813484ecaa54c0617dd4ab672f",
+    "sdkVersion": "2.5.1",
+    "note": "V2 candidate only; not built or run by this source preflight."
+  }
+}

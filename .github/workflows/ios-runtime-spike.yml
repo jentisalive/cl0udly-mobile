@@ -1,0 +1,39 @@
+name: iOS runtime source experiment
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["spike/ios-runtime"]
+    paths:
+      - "tools/ios-spike/**"
+      - ".github/workflows/ios-runtime-spike.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  source-preflight:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the fail-closed source gate
+        run: node --test tools/ios-spike/preflight.test.mjs
+      - name: Record Xcode and device SDK availability (not a build)
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Check the documented device-build prerequisites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/ios-spike/run.mjs docs/ios-spike/preflight-macos.json
+      - name: Preserve evidence even when the prerequisites are missing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-runtime-source-evidence
+          path: docs/ios-spike/preflight-macos.json
+          if-no-files-found: warn
